@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Wallet: Your Trust Score</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Beyond the Wallet</h1>
+            <p>Unlock your financial potential</p>
+        </header>
+
+        <section id="onboarding" class="card active">
+            <h2>Welcome!</h2>
+            <p>Link your mobile money to get started.</p>
+            <button id="startLinkBtn" class="primary-btn">Get Started</button>
+        </section>
+
+        <section id="mobileLinkSection" class="card hidden">
+            <h2>Connect Your Mobile Number</h2>
+            <p>Please enter your mobile number to link your account.</p>
+            <div class="input-group">
+                <input type="tel" id="mobileNumberInput" placeholder="e.g., +254712345678" maxlength="15">
+                <button id="sendOtpBtn" class="primary-btn small-btn">Send OTP</button>
+            </div>
+            <div id="otpInputGroup" class="input-group hidden">
+                <p>Enter the 6-digit code sent to <span id="displayMobileNumber"></span></p>
+                <input type="text" id="otpInput" placeholder="******" maxlength="6">
+                <button id="verifyOtpBtn" class="primary-btn small-btn">Verify</button>
+                <p class="error-message" id="otpError"></p>
+                <p class="resend-otp hidden">Didn't receive it? <a href="#" id="resendOtpLink">Resend OTP</a></p>
+            </div>
+            <p class="info-message" id="mobileLinkInfo"></p>
+        </section>
+
+        <section id="trustScoreSection" class="card hidden">
+            <h2>Your Trust Score</h2>
+            <div class="score-display">
+                <div class="score-circle">
+                    <span id="currentTrustScore">---</span>
+                </div>
+                <p id="scoreMessage"></p>
+            </div>
+            <div class="score-breakdown">
+                <h3>How your score is built:</h3>
+                <ul>
+                    <li><i class="fas fa-chart-line"></i> Consistent Transactions: <span
+                            id="consistencyFactor">Good</span></li>
+                    <li><i class="fas fa-exchange-alt"></i> Balanced Flow: <span id="balanceFactor">Great</span></li>
+                    <li><i class="fas fa-calendar-alt"></i> Regular Activity: <span
+                            id="regularityFactor">Excellent</span></li>
+                </ul>
+            </div>
+            <button id="viewTransactionsBtn" class="secondary-btn">View Transactions</button> <!-- NEW BUTTON -->
+            <button id="goToSavvyBotBtn" class="primary-btn">Meet SavvyBot!</button>
+        </section>
+
+        <!-- NEW SECTION: Transaction Insights -->
+        <section id="transactionInsightsSection" class="card hidden">
+            <h2>Your Financial Footprint</h2>
+            <div class="insights-summary">
+                <div class="summary-item incoming">
+                    <h3>Total Inflows</h3>
+                    <p class="big-number green" id="totalInflows">$0</p>
+                </div>
+                <div class="summary-item outgoing">
+                    <h3>Total Outflows</h3>
+                    <p class="big-number red" id="totalOutflows">$0</p>
+                </div>
+            </div>
+
+            <div class="score-breakdown-details">
+                <h3>How this affects your score:</h3>
+                <div class="detail-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h4>Consistent Transactions</h4>
+                        <p id="insightConsistency">We look for regular activity, showing a steady financial pulse.
+                            Frequent sends/receives boost this.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <div>
+                        <h4>Balanced Flow</h4>
+                        <p id="insightBalance">A healthy balance between money coming in and going out indicates
+                            stability. Avoid large, sudden outflows compared to inflows.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <h4>Regular Activity</h4>
+                        <p id="insightRegularity">Consistent daily or weekly activity, like routine payments or
+                            deposits, shows reliability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Recent Transactions</h3>
+            <div class="transactions-list" id="recentTransactionsList">
+                <!-- Transactions will be inserted here by JavaScript -->
+                <p class="no-transactions">No recent transactions to display.</p>
+            </div>
+            <button id="backToScoreBtn" class="secondary-btn">Back to Trust Score</button>
+            <button id="goToSavvyBotFromInsightsBtn" class="primary-btn">Meet SavvyBot!</button>
+        </section>
+        <!-------------------------------------->
+
+        <section id="savvyBotSection" class="card hidden">
+            <h2>Meet SavvyBot! 🤖</h2>
+            <div class="chat-window">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot">
+                        Hi there! I'm SavvyBot. I can help you save money effortlessly. What's your savings goal?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="userInput"
+                        placeholder="Type your goal (e.g., 'Save $500 for a new phone')...">
+                    <button id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <button id="viewDashboardBtn" class="primary-btn">Go to Dashboard</button>
+        </section>
+
+        <section id="dashboardSection" class="card hidden">
+            <h2>Your Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-item">
+                    <h3>Current Trust Score</h3>
+                    <p class="big-number" id="dashboardTrustScore">---</p>
+                    <p>Higher score, better loan offers!</p>
+                </div>
+                <div class="dashboard-item">
+                    <h3>Savings Goal</h3>
+                    <p class="big-number" id="dashboardSavingsGoal">$0</p>
+                    <p>Target: <span id="dashboardSavingsTarget">---</span></p>
+                </div>
+                <div class="dashboard-item">
+                    <h3>Current Savings</h3>
+                    <p class="big-number" id="dashboardCurrentSavings">$0</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="savingsProgressBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="dashboard-item">
+                    <h3>Next Auto-Save</h3>
+                    <p class="big-number" id="dashboardNextAutoSaveAmount">$0</p>
+                    <p>Next: <span id="dashboardNextAutoSaveDate">Tomorrow</span></p>
+                </div>
+            </div>
+            <button id="resetAppBtn" class="secondary-btn">Start Over</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
